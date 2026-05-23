@@ -1,0 +1,124 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 50px;
+    background-image: url(images/bg_img.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* Styling for the start button container */
+#start-container {
+    margin-top: 20px;
+}
+
+#start-btn {
+    padding: 10px 20px;
+    font-size: 1.5rem;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#start-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Initially hide the chat container and set scale to 0 */
+.hidden {
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 1s ease, opacity 1s ease; /* Smooth animation */
+}
+
+/* On expansion, scale to full size */
+.expand {
+    transform: scale(1);
+    opacity: 1;
+    transition: transform 1s ease, opacity 1s ease;
+}
+
+.container {
+    width: 75%;
+    height: 70vh;
+    left: 12.5%;
+    position: relative;
+    opacity: 1; /* Ensure container starts fully visible */
+}
+
+#chatbox {
+    max-width: 100%;
+    text-align: left;
+    padding: 10px;
+    border: 4px solid #949494;
+    border-radius: 10px;
+    background-color: #7c7c7cc9;
+    height: 60vh;
+    overflow-y: auto;
+}
+
+.child {
+    height: 10vh;
+    width: 100%;
+    background-color: skyblue;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0; 
+}
+
+p {
+    color: white;
+    font-size: 5vh;
+    margin: 0;
+}
+
+.message {
+    margin: 5px 0;
+}
+
+.user {
+    color: #00214d;
+}
+
+.bot {
+    color: #00aaff;
+}
+
+.user, .bot {
+    font-size: 3.6vh;
+    font-weight: 550;
+}
+
+.child input[type="text"] {
+    width: 85%; 
+    height: 70%; 
+    padding: 10px; 
+    border: 2px solid #ccc; 
+    border-radius: 10px 0 0 10px; 
+    font-size: 1.2rem; 
+    box-sizing: border-box;
+    border-color: black;
+}
+
+.child button {
+    width: 10%;
+    height: 70%;
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    background-color: #007BFF;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border-color: black;
+}
+
+.child button:hover {
+    background-color: #0056b3;
+}

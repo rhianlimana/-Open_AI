@@ -1,0 +1,164 @@
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background-image: url(bg.webp);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+
+/* nav space */
+
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Navbar Styles */
+.navbar {
+    background-color: #000000;
+    padding: 3vh 20px;
+    height: 10vh;
+    position: relative;
+}
+
+.nav-list {
+    list-style-type: none;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.nav-list li {
+    margin-right: 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    padding: 8px 12px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-link:hover {
+    background-color: #555;
+    color: #ffcc00;
+    border-radius: 4px;
+    font-weight: 900;
+}
+
+/* logo */
+.logo{
+    background-image: url(404_logo.gif);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: absolute;
+    height: 90%;
+    width: 7%;
+    margin: 0;
+    top: 5%;
+    left: 90%;
+    background-color: red;
+
+}
+
+/* nav space end */
+
+h1{
+    position: absolute;
+    top: 14%;
+    left: 42.2%;
+    text-align: center;
+
+}
+
+.container {
+    width: 75%;
+    height: 70vh;
+    left: 12.5%;
+    position: relative;
+    margin-top: 5.5%;
+}
+
+#chatbox {
+    max-width: 100%;
+    text-align: left;
+    padding: 10px;
+    border: 4px solid #575353;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    background-color: #E2DCDC;
+    height: 60vh;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+.child {
+    height: 10vh;
+    width: 99.2%;
+    background-color: skyblue;
+    border: 4px solid #575353;
+    border-top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0; 
+}
+
+p {
+    color: white;
+    font-size: 40px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.message {
+    margin: 3px 0;
+}
+
+.user {
+    color: #000000;
+}
+
+.bot {
+    color: #00214d;
+}
+
+.user, .bot {
+    font-size: 3.6vh;
+    font-weight: 550;
+}
+
+.child input[type="text"] {
+    width: 88%; 
+    height: 70%; 
+    padding: 10px; 
+    border: 2px solid #ccc; 
+    border-radius: 10px 0 0 10px; 
+    font-size: 1.2rem; 
+    box-sizing: border-box; 
+    border-color: black;
+}
+
+.child button {
+    width: 10%;
+    height: 70%;
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    background-color: #007BFF;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border-color: black;
+    font-weight: 600;
+    font-size: 25px;
+}
+
+.child button:hover {
+    background-color: #0056b3;
+}

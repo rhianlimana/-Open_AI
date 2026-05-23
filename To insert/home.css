@@ -1,0 +1,109 @@
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background-image: url(bg.webp);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+
+/* nav space */
+
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Navbar Styles */
+.navbar {
+    background-color: #000000;
+    padding: 3vh 20px;
+    height: 10vh;
+    position: relative;
+}
+
+.nav-list {
+    list-style-type: none;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.nav-list li {
+    margin-right: 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    padding: 8px 12px;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+.nav-link_home {
+    background-color: #555;
+    color: #ffcc00;
+    border-radius: 4px;
+    font-weight: 900;
+    text-decoration: none;
+    padding: 2px 2px;
+}
+.nav-link:hover {
+    background-color: #555;
+    color: #ffcc00;
+    border-radius: 4px;
+    font-weight: 900;
+}
+
+/* logo */
+.logo{
+    background-image: url(404_logo.gif);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: absolute;
+    height: 90%;
+    width: 7%;
+    margin: 0;
+    top: 5%;
+    left: 90%;
+    background-color: red;
+
+}
+
+/* nav space end */
+
+
+h1{
+    position: absolute;
+    top: 22%;
+    left: 37.5%;
+    text-align: center;
+
+}
+
+.container{
+    position: relative;
+    width: 80%;
+    height: 40vh;
+    background-color: rgb(255, 255, 255);
+    margin-top: 10%;
+    left: 10%;
+    border: 2px black solid;
+}
+
+.intro{
+    font-size: large;
+    font-weight: 500;
+    position: absolute;
+    background-color: rgb(145, 131, 131);
+    width: 97%;
+    height: 90%;
+    left: 1.5%;
+    top: 5%;
+    padding: 10px;
+    border: 2px black solid;
+}

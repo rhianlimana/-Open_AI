@@ -1,0 +1,36 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(to right, #4a90e2, #9013fe);
+    font-family: Arial, sans-serif;
+}
+.form-container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+input, button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+}
+
+/* main.css */
+.navbar {
+    background: black;
+    color: white;
+    padding: 15px;
+}
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-around;
+}
+.navbar a {
+    color: white;
+    text-decoration: none;
+}

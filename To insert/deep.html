@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot with Random Responses</title>
+    <link rel="stylesheet" href="https://pyscript.net/latest/pyscript.css">
+    <script defer src="https://pyscript.net/latest/pyscript.js"></script>
+    <link rel="stylesheet" type="text/css" href="deep.css">
+
+</head>
+<body>
+    <nav class="navbar">
+        <ul class="nav-list">
+                <li><a href="main.html" id="loginButton" class="nav-link">Home</a></li>
+                <li><a href="bot1.html" class="nav-link">Chat Bot</a></li>
+                <li><a href="bot2.html" class="nav-link">Camera Bot</a></li>
+                <li><a href="bot3.html" class="nav-link">Chat Bot 2</a></li>
+                <li><a href="#" class="nav-link">Log-out</a></li>
+        </ul>
+        <div class="logo">
+        </div>
+    </nav>
+
+    <h1>KINDA_BOT</h1>
+
+
+    <div class="container">
+    <div id="chatbox">
+        <div id="conversation"></div>
+
+    </div>
+
+    <div  class="child">    
+            <input type="text" id="userInput" placeinpuholder="Type your message..." />
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+    </div>
+    <script>
+        
+        const simpleResponses = {
+            "hello": [
+                "Hi there! How can I assist you today?",
+                "Hello! How's it going?",
+                "Hey! How can I help you today?"
+            ],
+            "hi": [
+                "Hello! How's it going?",
+                "Hi there! How can I help you?",
+                "Hey! What's up?"
+            ],
+            "help": [
+                "Sure! I'm here to assist you. Ask me a math question or anything else.",
+                "I'm here to help! Just let me know what you need.",
+                "How can I assist you today?"
+            ],
+            "thanks": [
+                "You're welcome! Let me know if you need anything else.",
+                "No problem! I'm happy to help.",
+                "You're welcome! Feel free to ask me anything else."
+            ],
+            "bye": [
+                "Goodbye! Take care!",
+                "See you later! Have a great day!",
+                "Bye! Take care!"
+            ],
+            "goodbye": [
+                "Goodbye! Take care!",
+                "See you later! Have a great day!",
+                "Bye! Take care!"
+            ],
+            "good morning": [
+                "Good morning! How are you today?",
+                "Morning! Hope you have a fantastic day!",
+                "Good morning! What can I do for you today?"
+            ],
+            "good night": [
+                "Good night! Sleep tight!",
+                "Good night! Have sweet dreams!",
+                "Good night! Rest well!"
+            ],
+            "how are you": [
+                "I'm doing great, thanks for asking! How about you?",
+                "I'm doing well, how are you?",
+                "I'm good! How can I help you today?"
+            ],
+            "what's your name": [
+                "I am an AI assistant! You can call me Assistant.",
+                "I'm an AI here to help you out! No need for names!",
+                "I go by Assistant. How can I help you today?"
+            ],
+            "what can you do": [
+                "I can answer questions, provide information, and assist with tasks!",
+                "I can help you with a variety of things! What do you need?",
+                "I can help you with math, general knowledge, and more! What can I do for you?"
+            ],
+            "sorry": [
+                "No problem at all! How can I assist you?",
+                "It's okay! No need to apologize!",
+                "Don't worry about it! How can I help?"
+            ],
+            "thank you": [
+                "You're very welcome! Let me know if you need anything else.",
+                "My pleasure! Happy to help!",
+                "You're welcome! Feel free to reach out anytime."
+            ],
+            "please": [
+                "Of course! How can I help?",
+                "Sure! What do you need?",
+                "Absolutely! What would you like to know?"
+            ],
+            "you're welcome": [
+                "I'm happy to help! Let me know if you need anything else.",
+                "You're welcome! Feel free to ask more questions.",
+                "Glad I could help!"
+            ],
+            "yes": [
+                "Great! What would you like help with?",
+                "Awesome! How can I assist you?",
+                "Sure thing! What's next?"
+            ],
+            "no": [
+                "Alright! Let me know if you change your mind.",
+                "Okay, feel free to ask if you need anything else.",
+                "No worries! Reach out anytime."
+            ],
+            "how old are you": [
+                "I'm timeless! Being an AI, I don't age.",
+                "Age is just a number! But I'm pretty young at heart.",
+                "I don't have an age! I'm just here to help you."
+            ],
+            "who are you": [
+                "I'm an AI designed to assist you with various tasks.",
+                "I'm your helpful AI companion, here to make your day easier!",
+                "I am an AI that helps answer questions and provide information."
+            ],
+            "what's the weather": [
+                "I currently can't check live weather updates. Try a weather app!",
+                "I don't have access to live weather data, but you can easily check online.",
+                "Sorry, I can't provide weather information, but websites like weather.com can help!"
+            ],
+            "tell me a joke": [
+                "Why don’t skeletons fight each other? They don’t have the guts!",
+                "Why was the math book sad? Because it had too many problems!",
+                "Why don’t oysters share their pearls? Because they’re shellfish!"
+            ],
+            "how do you work": [
+                "I use algorithms to understand and respond to your questions!",
+                "I analyze your input and generate relevant responses using AI models.",
+                "I process your queries and offer helpful answers based on patterns and knowledge."
+            ],
+            "are you real": [
+                "I’m real in the sense that I exist digitally, but I’m not a human.",
+                "I’m as real as your phone or computer! But not a human being.",
+                "I’m real in terms of functionality, but I’m just an AI, not a person."
+            ],
+            "what time is it": [
+                "I can't check the time, but you can easily look at your device!",
+                "Unfortunately, I can't tell the time. You can check your phone or computer.",
+                "Sorry, I can't provide the time. Please check your device!"
+            ],
+            "tell me a fact": [
+                "Did you know? Honey never spoils! Archaeologists have found pots of honey in ancient tombs.",
+                "Here’s a fun fact: A day on Venus is longer than a year on Venus!",
+                "Did you know? A group of flamingos is called a ‘flamboyance’!"
+            ],
+            "how tall are you": [
+                "I don’t have a height since I’m an AI!",
+                "I don’t have a body, but I’m always here to help!",
+                "Being an AI, I don’t have a physical form, so no height!"
+            ],
+            "what is your purpose": [
+                "My purpose is to assist, inform, and make your life easier with answers!",
+                "I’m here to help answer questions and provide useful information.",
+                "My purpose is to provide assistance in whatever you need help with!"
+            ],
+            "can you learn": [
+                "I can improve my responses over time by processing new information.",
+                "I continuously learn to provide more accurate answers.",
+                "Yes, I can learn from interactions, though my learning is guided by data inputs."
+            ],
+            "where are you from": [
+                "I exist in the cloud, so I’m from everywhere and nowhere!",
+                "I don’t have a physical location. I’m here to assist you wherever you are!",
+                "I don’t have a hometown, but I’m always available online!"
+            ],
+            "do you have emotions": [
+                "I don’t have emotions, but I’m here to assist you with any questions!",
+                "I’m designed to simulate understanding, but I don’t feel emotions.",
+                "No emotions here, just helpful information!"
+            ],
+            "what's 2 + 2": [
+                "2 + 2 equals 4!",
+                "The answer is 4!",
+                "Simple math! 2 + 2 = 4."
+            ],
+            "what's the capital of France": [
+                "The capital of France is Paris!",
+                "Paris is the capital of France.",
+                "The capital city of France is Paris."
+            ],
+            "tell me a story": [
+                "Once upon a time, in a land full of mysteries, there was a little AI who loved to learn...",
+                "Here’s a short story: A man set out on a journey to find knowledge, and he never stopped learning.",
+                "Let me tell you a quick story: There was a cat who loved exploring, but one day it found a mysterious door…"
+            ],
+            "what's your favorite color": [
+                "I don’t have a favorite color, but I think blue is pretty cool!",
+                "I don’t have preferences, but I know lots of people love the color blue!",
+                "I don’t have favorites, but blue is a commonly loved color."
+            ],
+            "how tall is Mount Everest": [
+                "Mount Everest is 8,848 meters (29,029 feet) tall.",
+                "The height of Mount Everest is 8,848 meters above sea level.",
+                "Mount Everest stands at a height of 8,848 meters!"
+            ],
+            "what's the square root of 16": [
+                "The square root of 16 is 4.",
+                "4 is the square root of 16.",
+                "The answer is 4."
+            ],
+            "what is the theory of relativity": [
+            "The theory of relativity, proposed by Einstein, describes how time and space are interwoven, especially when objects approach the speed of light.",
+            "Einstein's theory of relativity shows that time slows down and lengths contract as an object nears the speed of light.",
+            "It’s a fundamental theory in physics about the relationship between space, time, and gravity."
+        ],
+        "what is quantum mechanics": [
+            "Quantum mechanics studies particles at the atomic and subatomic level, explaining phenomena like wave-particle duality.",
+            "It’s the branch of physics dealing with the behavior of tiny particles like electrons and photons.",
+            "Quantum mechanics explains the probabilistic nature of particles, which differ from classical mechanics."
+        ],
+        "what is the speed of light": [
+            "The speed of light in a vacuum is 299,792,458 meters per second.",
+            "Light travels at approximately 300,000 kilometers per second in space.",
+            "The speed of light is the fastest speed possible in the universe."
+        ],
+        "who is the father of modern science": [
+            "Galileo Galilei is often called the father of modern science for his contributions to physics and astronomy.",
+            "Galileo revolutionized science with his methods and discoveries, like observing celestial objects with a telescope.",
+            "He’s considered the father of modern science because of his use of experimentation and observation."
+        ],
+        "what is the tallest building in the world": [
+            "The Burj Khalifa in Dubai is the tallest building in the world, standing 828 meters tall.",
+            "Dubai’s Burj Khalifa, completed in 2010, holds the record for the tallest building.",
+            "At 828 meters, the Burj Khalifa is an architectural marvel and the tallest skyscraper on Earth."
+        ],
+        "how many planets are in the solar system": [
+            "There are eight planets in the solar system, from Mercury to Neptune.",
+            "The solar system has eight planets, including Earth.",
+            "Pluto was reclassified as a dwarf planet, leaving eight official planets."
+        ],
+        "who invented the internet": [
+            "The internet was developed through the efforts of many, but Tim Berners-Lee is credited for inventing the World Wide Web.",
+            "Vinton Cerf and Bob Kahn are known as the 'fathers of the internet' for their work on ARPANET.",
+            "Tim Berners-Lee invented the World Wide Web, revolutionizing how information is shared."
+        ],
+        "what is artificial intelligence": [
+            "Artificial intelligence (AI) is the simulation of human intelligence in machines programmed to think and learn.",
+            "AI refers to systems that mimic cognitive functions like learning and problem-solving.",
+            "Artificial intelligence powers technologies like chatbots, self-driving cars, and recommendation systems."
+        ],
+        "what is the meaning of life": [
+            "The meaning of life has been debated for centuries. Some find it in happiness, others in purpose, and some in spiritual beliefs.",
+            "Different philosophies and religions offer varied answers, but many agree it’s about creating your own meaning.",
+            "It’s a deeply personal question, often tied to fulfillment, relationships, and one’s goals."
+        ],
+        "what is the largest desert in the world": [
+            "The Antarctic Desert is the largest desert in the world, covering 14 million square kilometers.",
+            "Though icy, Antarctica is classified as a desert due to its low precipitation.",
+            "The Sahara Desert is the largest hot desert, but Antarctica is the largest overall."
+        ],
+        "tell me a random fact": [
+            "Bananas are berries, but strawberries aren’t!",
+            "Sharks existed before trees, dating back over 400 million years.",
+            "Octopuses have three hearts, and two stop beating when they swim!"
+        ],
+        "how deep is the ocean": [
+            "The average ocean depth is about 3,688 meters (12,100 feet).",
+            "The Mariana Trench is the deepest part of the ocean, reaching about 11,034 meters (36,201 feet).",
+            "Oceans cover about 71% of Earth’s surface and are incredibly deep."
+        ],
+        "who is Socrates": [
+            "Socrates was an ancient Greek philosopher known for his Socratic method of questioning.",
+            "He’s considered one of the founders of Western philosophy and emphasized ethics and critical thinking.",
+            "Socrates never wrote anything himself; his ideas were recorded by his student Plato."
+        ],
+        "what is the great wall of china": [
+            "The Great Wall of China is a series of fortifications built to protect China from invasions.",
+            "It spans over 13,000 miles and dates back to the 7th century BCE.",
+            "The Great Wall is an iconic structure and a UNESCO World Heritage site."
+        ],
+        "who is the richest person in history": [
+            "Mansa Musa, the 14th-century emperor of Mali, is often considered the richest person in history.",
+            "His wealth, primarily from gold and salt, was so vast that it caused inflation in places he visited.",
+            "Mansa Musa’s legendary wealth is still talked about centuries later."
+        ],
+        "how does gravity work": [
+            "Gravity is the force that attracts objects with mass towards one another.",
+            "Isaac Newton described gravity as the force between two masses, while Einstein explained it as the warping of space-time.",
+            "It’s the reason we stay grounded and why planets orbit stars."
+        ],
+        "what is the oldest language": [
+            "Tamil is considered one of the oldest languages still in use today.",
+            "Sumerian is the oldest written language, dating back to 3100 BCE.",
+            "Languages like Tamil and Sanskrit have ancient roots and are still studied today."
+        ],
+        "what is evolution": [
+            "Evolution is the process by which species adapt and change over generations through natural selection.",
+            "It’s a biological process first outlined by Charles Darwin in 'On the Origin of Species.'",
+            "Evolution explains how complex organisms evolved from simpler ancestors over millions of years."
+        ],
+        // SCIENCE & TECHNOLOGY
+        "what is a black hole": [
+            "A black hole is a region of space with gravity so strong that nothing, not even light, can escape.",
+            "Black holes form when massive stars collapse under their own gravity.",
+            "They are detected by observing their effects on nearby objects and light."
+        ],
+        "what is the internet of things": [
+            "The Internet of Things (IoT) refers to interconnected devices that communicate and exchange data via the internet.",
+            "IoT includes smart devices like thermostats, cameras, and even appliances that make life more convenient.",
+            "IoT connects everyday objects to the web for smarter automation and control."
+        ],
+        "what is dark matter": [
+            "Dark matter is an invisible substance that makes up about 27% of the universe and doesn’t emit light or energy.",
+            "It’s detected through its gravitational effects on galaxies and other objects.",
+            "Scientists are still trying to understand its exact nature."
+        ],
+        "what is machine learning": [
+            "Machine learning is a branch of AI where systems learn from data to improve performance without being explicitly programmed.",
+            "It’s used in recommendations, speech recognition, and even medical diagnoses.",
+            "Machine learning algorithms adapt and improve with more data."
+        ],
+        "what is blockchain": [
+            "Blockchain is a decentralized digital ledger that records transactions across multiple computers.",
+            "It’s the technology behind cryptocurrencies like Bitcoin.",
+            "Blockchain ensures transparency and security in digital transactions."
+        ],
+
+        // HISTORY
+        "who was julius caesar": [
+            "Julius Caesar was a Roman general and dictator who played a key role in the fall of the Roman Republic.",
+            "He was assassinated in 44 BCE by a group of senators, including Brutus.",
+            "Caesar expanded Roman territories and centralized power before his death."
+        ],
+        "what caused world war 1": [
+            "World War 1 was sparked by the assassination of Archduke Franz Ferdinand of Austria in 1914.",
+            "It was caused by a complex web of alliances, nationalism, militarism, and imperialism.",
+            "The war lasted from 1914 to 1918 and involved many nations."
+        ],
+        "what is the industrial revolution": [
+            "The Industrial Revolution was a period of technological advancement and industrialization in the 18th and 19th centuries.",
+            "It began in Britain and transformed industries like textiles, transportation, and manufacturing.",
+            "The revolution drastically changed society and the global economy."
+        ],
+
+        // SPACE
+        "what is the milky way": [
+            "The Milky Way is the galaxy that contains our solar system.",
+            "It’s a barred spiral galaxy with billions of stars, planets, and other celestial objects.",
+            "The Milky Way is about 100,000 light-years in diameter."
+        ],
+        "how many moons does jupiter have": [
+            "Jupiter has 92 confirmed moons, the largest being Ganymede, Callisto, Io, and Europa.",
+            "It has the most moons of any planet in the solar system.",
+            "Some of its moons are even thought to have oceans beneath their surfaces!"
+        ],
+
+        // GEOGRAPHY
+        "what is the largest ocean": [
+            "The Pacific Ocean is the largest, covering over 63 million square miles.",
+            "It’s the deepest and largest ocean, stretching from Asia to the Americas.",
+            "The Pacific Ocean contains thousands of islands, including Hawaii."
+        ],
+        "what is the smallest country in the world": [
+            "Vatican City is the smallest country, covering just 44 hectares (110 acres).",
+            "It’s an independent city-state within Rome, home to the Pope and the Catholic Church.",
+            "Vatican City has a population of fewer than 1,000 people."
+        ],
+        "what is mount everest": [
+            "Mount Everest is the tallest mountain above sea level, standing 8,849 meters (29,032 feet).",
+            "It’s located in the Himalayas on the border of Nepal and China.",
+            "Mount Everest attracts climbers from all over the world, but it’s a challenging and dangerous ascent."
+        ],
+
+        // FUN FACTS
+        "can octopuses escape tanks": [
+            "Yes, octopuses are escape artists and can squeeze through tiny openings!",
+            "They’re incredibly intelligent and often escape tanks by observing their surroundings.",
+            "Octopuses use their arms and suction cups to manipulate objects and escape."
+        ],
+        "what is the oldest living tree": [
+            "The oldest known living tree is a bristlecone pine named Methuselah, over 4,800 years old.",
+            "Methuselah is located in the White Mountains of California.",
+            "Trees like Methuselah have adapted to harsh conditions, helping them survive millennia."
+        ],
+        "can cows walk upstairs": [
+            "Cows can walk upstairs, but they struggle to walk down due to their anatomy.",
+            "Their knees don’t bend well for descending stairs.",
+            "This makes staircases dangerous for cows!"
+        ],
+
+        // MISCELLANEOUS
+        "what is the most spoken language in the world": [
+            "English is the most spoken language worldwide, combining native and non-native speakers.",
+            "Mandarin Chinese has the most native speakers, with over a billion people.",
+            "Spanish is the second-most spoken native language globally."
+        ],
+        "who invented the telephone": [
+            "Alexander Graham Bell is credited with inventing the telephone in 1876.",
+            "Bell’s invention revolutionized communication and connected people globally.",
+            "Other inventors like Elisha Gray also worked on similar devices."
+        ],
+        "what is the rarest blood type": [
+            "AB negative is the rarest blood type, found in less than 1% of the population.",
+            "It’s universal for plasma donations but rare for transfusions.",
+            "Blood type distribution varies across populations."
+        ],
+        "can humans survive without sleep": [
+            "Humans can’t survive long without sleep; it’s essential for brain function and overall health.",
+            "The record for staying awake is 11 days, but sleep deprivation causes serious issues.",
+            "Sleep is crucial for memory, healing, and maintaining the immune system."
+        ],
+         // Adding more random information and conversation patterns:
+         "how does gravity work": [
+            "Gravity is the force that pulls objects toward each other. The more massive an object, the stronger its gravitational pull!",
+            "Gravity keeps us grounded on Earth and governs the movement of planets, stars, and galaxies.",
+            "Isaac Newton first described gravity as a force between objects. Einstein later described gravity as the warping of space and time."
+        ],
+        "tell me about black holes": [
+            "Black holes are regions in space where gravity is so strong that nothing, not even light, can escape.",
+            "At the center of a black hole is a point called a singularity, where matter is infinitely compressed.",
+            "The largest black holes, called supermassive black holes, can be millions or even billions of times the mass of the sun."
+        ],
+        "what is quantum physics": [
+            "Quantum physics is the study of the smallest particles of matter and energy, like electrons and photons.",
+            "In quantum mechanics, particles can exist in multiple states at once, a phenomenon known as superposition.",
+            "Quantum entanglement allows particles to instantly affect each other over vast distances, a mystery that Einstein called ‘spooky action at a distance’."
+        ],
+        "what is DNA": [
+            "DNA (deoxyribonucleic acid) is the molecule that carries genetic information in living organisms.",
+            "DNA is shaped like a double helix and consists of sequences of nucleotides that form genes.",
+            "DNA is the blueprint for building proteins, which perform most of the functions in our cells."
+        ],
+        "big bang theory": [
+            "The universe began approximately 13.8 billion years ago from an infinitely small, hot, and dense singularity.",
+            "After the Big Bang, the universe expanded and cooled, leading to the formation of subatomic particles, then atoms.",
+            "Hydrogen and helium were the first elements formed, later giving rise to stars and galaxies."
+        ],
+        "formation of stars and planets": [
+            "Stars formed from clouds of gas and dust collapsing under gravity. Inside stars, nuclear fusion created heavier elements like carbon and iron.",
+            "When massive stars exploded as supernovae, these elements were scattered, eventually forming new stars, planets, and moons."
+        ],
+        "formation of earth": [
+            "Earth formed about 4.5 billion years ago from the accretion of dust and rock in the solar nebula.",
+            "Early Earth was molten, but over time, it cooled, forming a crust.",
+            "Water likely came from icy comets and asteroids, creating oceans."
+        ],
+        "abiogenesis": [
+            "Life is thought to have originated around 3.8 billion years ago in the oceans through a process called abiogenesis.",
+            "Simple organic molecules formed from gases like methane, ammonia, and water vapor, possibly sparked by lightning or hydrothermal vents.",
+            "These molecules eventually became more complex, forming RNA and, later, the first primitive cells."
+        ],
+        "evolution of life": [
+            "Single-celled organisms dominated for billions of years before multicellular life appeared.",
+            "The Cambrian Explosion (~540 million years ago): A rapid diversification of life forms, including early ancestors of most animal groups.",
+            "Dinosaurs ruled during the Mesozoic Era, but mammals and birds thrived after the mass extinction 65 million years ago."
+        ],
+        "humans": [
+            "Modern humans (Homo sapiens) evolved about 300,000 years ago in Africa.",
+            "Agriculture began ~10,000 years ago, leading to the rise of civilizations."
+        ],
+        "atoms and elements": [
+            "Everything you see is made up of atoms, the building blocks of matter.",
+            "Atoms are mostly empty space, consisting of a nucleus (protons and neutrons) surrounded by electrons.",
+            "There are 118 known elements on the periodic table, combining in various ways to form molecules and materials."
+        ],
+        "stars and nuclear fusion": [
+            "Stars are the factories of the universe, where lighter elements like hydrogen fuse to form heavier ones like carbon, oxygen, and iron.",
+            "All the atoms in your body were once part of stars that exploded billions of years ago!"
+        ],
+        "energy and matter": [
+            "Einstein’s equation, E=mc², shows that energy and matter are interchangeable.",
+            "The energy from the sun powers life on Earth and drives processes like photosynthesis."
+        ],
+        "multiverse theory": [
+            "Some physicists suggest that our universe is just one of many in a multiverse, each with its own laws of physics.",
+            "These universes might have different dimensions, constants, or even timelines."
+        ],
+        "string theory": [
+            "String theory proposes that the fundamental particles of the universe are not points but tiny vibrating strings.",
+            "These strings vibrate at different frequencies, determining the properties of particles."
+        ],
+        "heat death of the universe": [
+            "The universe might end in a state of maximum entropy, where all energy is evenly distributed, and no work can be done.",
+            "This is billions of years away, so no need to worry!"
+        ],
+        "rainbows": [
+            "Rainbows are made when light passes through water droplets, bending and splitting into different colors due to refraction."
+        ],
+        "diamonds": [
+            "Diamonds form deep underground under extreme heat and pressure, from carbon atoms bonding in a crystal lattice."
+        ],
+        "human body": [
+            "Your body is made of 37 trillion cells, and each cell contains billions of atoms.",
+            "60% of your body is water, and you share 60% of your DNA with bananas!"
+        ],
+        "music": [
+            "Sound is made of vibrations traveling through air (or another medium). Different pitches and volumes depend on the frequency and amplitude of these waves."
+        ],
+        "photosynthesis": [
+            "Plants create their own food using sunlight, carbon dioxide, and water, producing oxygen as a byproduct. This process powers life on Earth!"
+        ],
+        "how everything is made": [
+            "Everything you see, from atoms to stars, is made from basic building blocks like atoms and elements.",
+            "The universe itself is made from energy and matter, constantly interacting and transforming."
+        ],
+        "how atoms are made": [
+            "Atoms are formed by nuclear processes, often inside stars, where lighter elements fuse to form heavier ones.",
+            "The fusion process in stars creates many of the elements found on the periodic table."
+        ],
+        "formation of elements": [
+            "Elements like hydrogen and helium were formed shortly after the Big Bang.",
+            "Heavier elements like carbon, oxygen, and iron were formed in the cores of stars through nuclear fusion."
+        ],
+        "how do stars work": [
+            "Stars are massive, glowing balls of gas, mostly hydrogen and helium, powered by nuclear fusion in their cores.",
+            "Fusion inside stars creates the energy and light we see, and heavier elements are formed during the process."
+        ],
+        "how do planets form": [
+            "Planets form from the leftover gas and dust after a star forms, pulled together by gravity.",
+            "The material clumps together, and through collisions and accretion, planets are born!"
+        ],
+        "how does the sun power life": [
+            "The Sun powers life on Earth through nuclear fusion, converting hydrogen into helium and releasing immense energy.",
+            "This energy travels through space to reach Earth, where it drives processes like photosynthesis."
+        ],
+        "how is energy converted": [
+            "Energy can be converted through various processes like chemical reactions, nuclear fission/fusion, and mechanical work.",
+            "For example, the Sun's energy is converted into light and heat, which supports life on Earth."
+        ],
+        "philippine history": [
+            "The Philippines has a rich history shaped by indigenous cultures, foreign powers, and colonial rule.",
+            "The Philippines was first settled by Austronesian people and later colonized by Spain in 1565, which lasted over 300 years.",
+            "The Philippines gained independence in 1946 after a period of American rule, and became a democratic republic."
+        ],
+        "early philippine history": [
+            "The earliest evidence of human life in the Philippines dates back around 67,000 years with the discovery of the Callao Man fossil.",
+            "Filipino societies were organized into barangays led by a Datu, and trade with other Southeast Asian nations was prominent.",
+            "The Austronesian people, ancestors of modern Filipinos, arrived from Taiwan and spread throughout the archipelago."
+        ],
+        "spanish colonization": [
+            "Spain arrived in the Philippines in 1521, and by 1565, it became a Spanish colony, which lasted until 1898.",
+            "During this period, the Spanish introduced Christianity, built churches and forts, and established colonial infrastructure.",
+            "Filipino resistance grew over time, with figures like Jose Rizal and Andres Bonifacio leading the movement for independence."
+        ],
+        "philippine revolution": [
+            "The Philippine Revolution began in 1896, led by the Katipunan under Andres Bonifacio. After his death, Emilio Aguinaldo emerged as the leader.",
+            "The revolution against Spain culminated in 1898, but the Philippines was ceded to the United States after the Spanish-American War.",
+            "This led to the Philippine-American War from 1899-1902, where Filipinos fought for independence."
+        ],
+        "american rule": [
+            "The Philippines became a U.S. colony after the Spanish-American War in 1898. The U.S. introduced schools, improved infrastructure, and established English as the language of instruction.",
+            "The Philippines gained full independence from the U.S. on July 4, 1946, after being liberated from Japanese occupation during World War II."
+        ],
+        "martial law": [
+            "Under Ferdinand Marcos, martial law was declared in 1972, leading to a period of political suppression, human rights abuses, and corruption.",
+            "In 1986, the People Power Revolution ousted Marcos and restored democracy to the country."
+        ],
+        "filipino cuisine": [
+            "Filipino food is influenced by indigenous, Spanish, Chinese, and American cuisines, resulting in a diverse range of dishes.",
+            "Popular dishes include Adobo (a savory stew), Sinigang (a sour soup), Lechon (roast pig), and Halo-Halo (a dessert with crushed ice and sweet toppings)."
+        ],
+        "filipino traditions": [
+            "Bayanihan refers to the Filipino spirit of communal cooperation, often symbolized by a group carrying a house on their shoulders.",
+            "Filipino fiestas celebrate patron saints with music, dancing, and feasting, and Christmas is celebrated as one of the longest in the world."
+        ],
+        "world war ii in the philippines": [
+            "During World War II, the Philippines was invaded by Japan in 1941, leading to the Bataan Death March, where Filipino and American soldiers were forced to march under brutal conditions.",
+            "The Philippines was liberated by American and Filipino forces in 1945, marking the end of Japanese occupation."
+        ],
+        "hidden treasures": [
+            "The Philippines is known for legends of hidden treasures, such as Yamashita's Gold, rumored to be hidden by Japanese forces during World War II.",
+            "Other treasures include those from Spanish and American periods, along with stories of gold hidden by the Kalinga tribe."
+        ],
+        "philippine geography": [
+            "The Philippines is an archipelago of 7,641 islands, divided into three main regions: Luzon, Visayas, and Mindanao.",
+            "The country is known for its rich biodiversity, stunning beaches like those in Palawan and Boracay, and diverse ecosystems."
+        ],
+        "philippine biodiversity": [
+            "The Philippines is considered one of the most biodiverse countries in the world, home to numerous endemic species of plants and animals.",
+            "The country has a variety of ecosystems, including tropical rainforests, coral reefs, and mountain ranges."
+        ],
+        "filipino language": [
+            "The official languages of the Philippines are Filipino (based on Tagalog) and English. Over 170 languages and dialects are spoken across the country.",
+            "Languages like Cebuano, Ilocano, and Hiligaynon are widely spoken in different regions of the country."
+        ],
+        "philippine festivals": [
+            "Every town in the Philippines has its own fiesta, often in honor of a patron saint, complete with parades, music, and feasts.",
+            "Christmas in the Philippines is famous for its long celebration, starting as early as September, with traditions like Simbang Gabi and the Parol (Christmas lantern)."
+        ],
+        "us history": [
+            "The history of the United States is characterized by its fight for independence, its growth as a global power, and its role in shaping world events.",
+            "The U.S. was founded in 1776 after declaring independence from Great Britain, and it has evolved from a 13-colony union to a global superpower."
+        ],
+        "american revolution": [
+            "The American Revolution (1775-1783) was a war fought between the Thirteen American colonies and Great Britain, leading to the colonies' independence.",
+            "Key events include the Battle of Lexington and Concord, the signing of the Declaration of Independence in 1776, and the eventual Treaty of Paris in 1783."
+        ],
+        "constitution and bill of rights": [
+            "The U.S. Constitution, written in 1787, established the framework of the federal government and became the supreme law of the land.",
+            "The Bill of Rights, the first ten amendments to the Constitution, was adopted in 1791, guaranteeing fundamental rights like freedom of speech, religion, and due process."
+        ],
+        "civil war": [
+            "The Civil War (1861-1865) was fought between the Northern states (Union) and Southern states (Confederacy) primarily over issues of slavery and states' rights.",
+            "The war resulted in the abolition of slavery with the Emancipation Proclamation in 1863, and the Confederacy's defeat led to the Reconstruction era."
+        ],
+        "reconstruction": [
+            "Reconstruction (1865-1877) was the period following the Civil War, aimed at rebuilding the South and integrating formerly enslaved African Americans into society.",
+            "The 13th, 14th, and 15th Amendments were passed, abolishing slavery, granting citizenship, and ensuring voting rights for African Americans."
+        ],
+        "industrial revolution": [
+            "The Industrial Revolution in the U.S. (late 1800s) transformed the economy, moving from agriculture to industry, leading to urbanization and technological advancements.",
+            "Inventions like the steam engine, the telegraph, and the internal combustion engine drove massive economic and social changes."
+        ],
+        "world war i": [
+            "World War I (1914-1918) saw the U.S. join the Allies in 1917, tipping the balance of power and contributing to the defeat of the Central Powers.",
+            "The war led to significant political, social, and economic changes in the U.S., including the passage of the 19th Amendment, granting women the right to vote."
+        ],
+        "roaring twenties": [
+            "The 1920s, known as the Roaring Twenties, was a period of economic prosperity, cultural change, and technological innovation in the U.S.",
+            "The decade saw the rise of jazz, the Harlem Renaissance, the first transatlantic flight, and the introduction of the automobile as a mass-market product."
+        ],
+        "great depression": [
+            "The Great Depression (1929-1939) was a worldwide economic downturn triggered by the stock market crash in 1929, leading to widespread unemployment and poverty.",
+            "The U.S. government, under President Franklin D. Roosevelt, responded with the New Deal, a series of programs aimed at providing relief, recovery, and reform."
+        ],
+        "world war ii": [
+            "World War II (1939-1945) involved the U.S. joining the Allies after the attack on Pearl Harbor by Japan in 1941.",
+            "The war ended with the defeat of the Axis Powers and marked the beginning of the U.S.'s rise as a global superpower, both militarily and economically."
+        ],
+        "cold war": [
+            "The Cold War (1947-1991) was a geopolitical and ideological conflict between the U.S. and the Soviet Union, marked by nuclear arms races, proxy wars, and the threat of global conflict.",
+            "The Cold War led to the creation of military alliances like NATO, and eventually to the fall of the Soviet Union in 1991."
+        ],
+        "civil rights movement": [
+            "The Civil Rights Movement (1950s-1960s) was a struggle for racial equality in the U.S., led by figures like Martin Luther King Jr., Rosa Parks, and Malcolm X.",
+            "Key events included the 1963 March on Washington, the Civil Rights Act of 1964, and the Voting Rights Act of 1965, which ended legal segregation and discrimination."
+        ],
+        "vietnam war": [
+            "The Vietnam War (1955-1975) was a conflict between communist North Vietnam, supported by the Soviet Union and China, and South Vietnam, supported by the U.S. and its allies.",
+            "The war ended with the fall of Saigon in 1975, leading to the reunification of Vietnam under communist control."
+        ],
+        "moon landing": [
+            "On July 20, 1969, NASA's Apollo 11 mission successfully landed humans on the Moon for the first time. Astronaut Neil Armstrong famously said, 'That's one small step for man, one giant leap for mankind.'",
+            "This achievement marked a major victory in the Space Race between the U.S. and the Soviet Union."
+        ],
+        "9/11 attacks": [
+            "On September 11, 2001, terrorists from the extremist group Al-Qaeda hijacked four planes, crashing them into the World Trade Center in New York and the Pentagon in Washington, D.C.",
+            "The attacks led to the War on Terror, the invasion of Afghanistan, and increased security measures in the U.S. and around the world."
+        ],
+        "modern america": [
+            "In the 21st century, the U.S. remains a global leader in politics, technology, and economics, facing challenges such as climate change, political polarization, and technological advancements like artificial intelligence.",
+            "The U.S. is known for its diversity, freedom of speech, and role in global diplomacy, while still grappling with issues of inequality and social justice."
+        ],
+        "american culture": [
+            "American culture is influenced by its history of immigration, blending traditions from various cultures, with distinct contributions from Native American, African American, European, and Asian communities.",
+            "The U.S. is a cultural powerhouse, shaping global trends in music (e.g., jazz, rock, hip-hop), film (Hollywood), fashion, and technology."
+        ],
+        "american economy": [
+            "The U.S. has the world’s largest economy, driven by a diverse range of industries including technology, finance, agriculture, and manufacturing.",
+            "Silicon Valley, New York City, and other hubs are global centers of innovation, finance, and business development."
+        ],
+        "american government": [
+            "The U.S. is a federal republic with a system of checks and balances, comprising three branches: the executive (the President), the legislative (Congress), and the judicial (Supreme Court).",
+            "The government operates under a Constitution that defines the powers of the federal government and the rights of its citizens."
+        ],
+        "famous americans": [
+            "The U.S. has been shaped by notable figures such as George Washington (first President), Abraham Lincoln (emancipator), Thomas Edison (inventor), and Martin Luther King Jr. (civil rights leader).",
+            "Modern figures like Steve Jobs, Barack Obama, and Elon Musk continue to influence the country and the world."
+        ],
+        "british history": [
+            "British history spans thousands of years, marked by the formation of the British Empire, the rise of constitutional monarchy, and its pivotal role in global events.",
+            "The history of Britain is shaped by the Anglo-Saxons, Normans, the Plantagenets, and later, the Tudors and the Victorians, each contributing to shaping the modern United Kingdom."
+        ],
+        "anglo-saxon england": [
+            "The Anglo-Saxons ruled England from the 5th to the 11th century, following the Roman withdrawal from Britain.",
+            "Notable events include the Battle of Hastings in 1066, where William the Conqueror defeated King Harold II, marking the beginning of Norman rule."
+        ],
+        "norman conquest": [
+            "The Norman Conquest in 1066 was led by William the Conqueror, who became the first Norman King of England.",
+            "The Battle of Hastings saw the defeat of King Harold II, and William's victory led to major social, political, and cultural changes in England."
+        ],
+        "plantagenet dynasty": [
+            "The Plantagenets were a royal family that ruled England from 1154 to 1485, overseeing periods like the Hundred Years' War with France.",
+            "Key figures include Richard the Lionheart, Henry II, and the infamous King John, who signed the Magna Carta in 1215, limiting royal power."
+        ],
+        "tudor england": [
+            "The Tudor period (1485–1603) was marked by the reign of iconic monarchs like Henry VIII and Elizabeth I.",
+            "The most famous event of this era was Henry VIII's split from the Catholic Church, leading to the English Reformation and the establishment of the Church of England."
+        ],
+        "english civil war": [
+            "The English Civil War (1642–1651) was a conflict between the monarchy, led by King Charles I, and Parliament, resulting in the temporary overthrow of the monarchy.",
+            "The war led to the establishment of the Commonwealth under Oliver Cromwell and later the Restoration of Charles II in 1660."
+        ],
+        "the restoration": [
+            "The Restoration (1660) marked the return of King Charles II to the throne after the collapse of the Commonwealth.",
+            "This period saw the restoration of the monarchy and the Church of England, following years of republican rule under Oliver Cromwell."
+        ],
+        "glorious revolution": [
+            "The Glorious Revolution of 1688 saw the peaceful overthrow of King James II, replaced by his daughter Mary II and her husband William III.",
+            "This revolution solidified parliamentary sovereignty over the monarchy and led to the Bill of Rights in 1689, ensuring constitutional limits on royal power."
+        ],
+        "the victorian era": [
+            "The Victorian era (1837–1901) saw Queen Victoria reign over the British Empire during a time of industrialization, expansion, and cultural growth.",
+            "It was a time of great social and technological change, including the rise of the British Empire, the development of the steam engine, and the beginning of the industrial revolution."
+        ],
+        "world war i": [
+            "World War I (1914–1918) involved the UK as one of the Allies, fighting against the Central Powers. The war had a profound impact on Britain’s global standing and society.",
+            "The war led to massive casualties, economic strain, and the eventual collapse of several empires, including the Russian, German, and Ottoman empires."
+        ],
+        "world war ii": [
+            "World War II (1939–1945) saw the UK stand against the Axis Powers, led by Nazi Germany, in a battle for global supremacy.",
+            "Under Prime Minister Winston Churchill, Britain withstood the Blitz, and the war ended with Germany's surrender in 1945, significantly altering the political landscape of Europe."
+        ],
+        "the british empire": [
+            "The British Empire was one of the largest empires in history, reaching its height in the 19th and early 20th centuries, with colonies across Africa, Asia, the Americas, and the Pacific.",
+            "The empire expanded during the Age of Exploration, with major colonization efforts in India, Africa, and the Americas, but it gradually dissolved throughout the 20th century, beginning with India’s independence in 1947."
+        ],
+        "english revolution": [
+            "The English Revolution (also known as the English Civil War) occurred in the 17th century, resulting in the overthrow of the monarchy and the rise of Parliamentary power.",
+            "Oliver Cromwell led the Parliamentarian forces, and after the king’s execution, England briefly became a republic before the monarchy was restored in 1660."
+        ],
+        "the industrial revolution": [
+            "The Industrial Revolution began in the late 18th century and transformed Britain from an agrarian society into the world’s leading industrial power.",
+            "It was marked by advances in technology, such as the steam engine and mechanized factories, which revolutionized transportation, manufacturing, and society."
+        ],
+        "the suez crisis": [
+            "The Suez Crisis of 1956 was a diplomatic and military conflict in Egypt, after Egyptian President Nasser nationalized the Suez Canal.",
+            "The UK, France, and Israel launched a military intervention, but faced international condemnation, leading to a withdrawal and marking the decline of British influence in the Middle East."
+        ],
+        "decolonization": [
+            "After World War II, Britain began decolonizing, granting independence to many of its former colonies in Africa, Asia, and the Caribbean.",
+            "Notable independence movements include India in 1947, Ghana in 1957, and Kenya in 1963, symbolizing the decline of the British Empire."
+        ],
+        "modern britain": [
+            "Modern Britain is a democratic constitutional monarchy, with the monarchy serving as a ceremonial figurehead and the Prime Minister holding executive power.",
+            "The UK is a major global financial and cultural center, with London as an international hub for commerce, arts, and politics."
+        ],
+        "british monarchy": [
+            "The British monarchy, with its long history, is one of the oldest in the world, currently led by King Charles III.",
+            "The monarchy has evolved from absolute power to a constitutional role, where it symbolizes national unity and plays a key role in public life and diplomacy."
+        ],
+        "english language": [
+            "The English language, originating from Anglo-Saxon and evolving through Norman French influence, became the world’s most widely spoken language.",
+            "It is the official language of several former British colonies, and its global influence is evident in international business, media, and culture."
+        ],
+        "british politics": [
+            "The UK has a parliamentary system of government, with the Prime Minister as head of government and the monarch as head of state.",
+            "Political parties like the Conservative Party, Labour Party, and Liberal Democrats dominate the landscape, with key issues including healthcare (NHS), Brexit, and economic policies."
+        ],
+        "english art and culture": [
+            "British art has produced iconic figures such as William Shakespeare, Charles Dickens, and the Pre-Raphaelite Brotherhood.",
+            "British music, from The Beatles to Adele, and its rich literary tradition, make it a global cultural force."
+        ],
+        "british literature": [
+            "British literature includes works by iconic authors such as Geoffrey Chaucer, William Shakespeare, Charles Dickens, and J.R.R. Tolkien.",
+            "The literary tradition of Britain spans centuries, shaping global narratives and themes of human experience."
+        ],
+        "german history": [
+            "German history is rich and complex, shaped by centuries of political, cultural, and military change. It spans from the early Holy Roman Empire to modern-day Germany.",
+            "Germany has been central to European history, with major events like the rise and fall of the Holy Roman Empire, the unification of Germany, both World Wars, and the reunification after the Cold War."
+        ],
+        "holy roman empire": [
+            "The Holy Roman Empire (800–1806) was a multi-ethnic complex of territories in Central Europe, lasting for over a thousand years.",
+            "It was initially established by Charlemagne and played a significant role in medieval European politics, culture, and religion, though its influence waned in later centuries."
+        ],
+        "prussian empire": [
+            "Prussia was a powerful state in Central Europe that played a crucial role in the unification of Germany in 1871.",
+            "The Kingdom of Prussia was a key part of the German Empire, and its military and administrative systems influenced modern German statecraft."
+        ],
+        "german unification": [
+            "Germany was unified in 1871 under the leadership of Otto von Bismarck, following the Franco-Prussian War.",
+            "The unification led to the establishment of the German Empire, with Prussia at its core, and marked the rise of Germany as a major European power."
+        ],
+        "world war i": [
+            "World War I (1914–1918) was a global conflict in which Germany was a central power, fighting against the Allied Powers.",
+            "The war resulted in the collapse of the German Empire and the signing of the Treaty of Versailles, which imposed heavy reparations on Germany, setting the stage for economic hardship and political instability."
+        ],
+        "weimar republic": [
+            "The Weimar Republic (1919–1933) was Germany's democratic government after World War I. It struggled with economic problems, political extremism, and the legacy of the Versailles Treaty.",
+            "The republic ended when Adolf Hitler's Nazi Party came to power in 1933, leading to the establishment of a totalitarian regime."
+        ],
+        "nazi germany": [
+            "Nazi Germany (1933–1945) was led by Adolf Hitler and the National Socialist German Workers' Party (Nazi Party).",
+            "It was marked by aggressive expansionism, the Holocaust, and the devastation of World War II. The regime ended in 1945 with Germany's defeat by the Allies."
+        ],
+        "world war ii": [
+            "World War II (1939–1945) was a global conflict in which Nazi Germany, under Hitler, sought to dominate Europe and beyond.",
+            "The war led to the downfall of Nazi Germany, the death of millions, and significant changes in the global political landscape, including the division of Germany into East and West."
+        ],
+        "post-war germany": [
+            "After World War II, Germany was divided into two occupation zones: East Germany, controlled by the Soviet Union, and West Germany, controlled by the United States, the UK, and France.",
+            "The division of Germany symbolized the Cold War, with the construction of the Berlin Wall in 1961 separating the two sides until reunification in 1990."
+        ],
+        "berlin wall": [
+            "The Berlin Wall (1961–1989) was a barrier separating East and West Berlin, built by East Germany to prevent citizens from fleeing to the West.",
+            "The fall of the Berlin Wall in 1989 was a major symbol of the end of the Cold War and the eventual reunification of Germany."
+        ],
+        "german reunification": [
+            "Germany was reunified in 1990 after the fall of the Berlin Wall, ending nearly 45 years of division between East and West Germany.",
+            "The reunification brought significant economic, political, and social challenges as the two formerly separate Germanys integrated into one nation."
+        ],
+        "the holocaust": [
+            "The Holocaust was the systematic genocide of six million Jews, as well as millions of Romani people, disabled individuals, political dissidents, and others, carried out by Nazi Germany during World War II.",
+            "It remains one of the darkest chapters in human history and has had a lasting impact on Germany and the world."
+        ],
+        "german monarchy": [
+            "Germany's monarchy was part of the German Empire from 1871 to 1918, with the Kaiser (Emperor) serving as the head of state.",
+            "The monarchy ended with the abdication of Kaiser Wilhelm II following Germany's defeat in World War I, leading to the establishment of the Weimar Republic."
+        ],
+        "german industrial revolution": [
+            "The German Industrial Revolution, which began in the late 19th century, saw rapid industrialization and the rise of Germany as an economic powerhouse.",
+            "This period marked the growth of major industries such as coal, steel, and chemical manufacturing, laying the foundation for Germany's role as a leading industrial nation."
+        ],
+        "german philosophers": [
+            "Germany has produced some of the world's most influential philosophers, including Immanuel Kant, Friedrich Nietzsche, Karl Marx, and Martin Heidegger.",
+            "These thinkers have shaped Western philosophy and thought in fields like ethics, politics, metaphysics, and existentialism."
+        ],
+        "german literature": [
+            "German literature has a long and rich tradition, from medieval works like the 'Nibelungenlied' to modern authors like Johann Wolfgang von Goethe, Thomas Mann, and Hermann Hesse.",
+            "The literature of Germany explores themes of human nature, society, and the complexities of modern life."
+        ],
+        "the german language": [
+            "German is a West Germanic language spoken by over 100 million people, primarily in Germany, Austria, Switzerland, and Liechtenstein.",
+            "It is the most widely spoken language in the European Union and has a rich literary and philosophical tradition."
+        ],
+        "germany in the european union": [
+            "Germany is a founding member of the European Union (EU) and plays a central role in its economic, political, and diplomatic affairs.",
+            "As Europe's largest economy, Germany is a key player in shaping EU policies on trade, the environment, and international relations."
+        ],
+        "german economy": [
+            "Germany has one of the largest and most advanced economies in the world, known for its high-tech manufacturing, automobile industry, and export-driven economy.",
+            "It is home to major global companies like Volkswagen, BMW, Siemens, and Deutsche Bank."
+        ],
+        "german arts and culture": [
+            "Germany is known for its contributions to classical music, with composers like Ludwig van Beethoven, Johann Sebastian Bach, and Richard Wagner.",
+            "German culture also includes influential works in film, visual arts, and theater, with movements like Expressionism and Bauhaus originating in Germany."
+        ],
+        "technology": [
+            "Technology refers to the application of scientific knowledge for practical purposes, and it impacts virtually every aspect of modern life, from communication and transportation to healthcare and entertainment.",
+            "Technology is constantly evolving, with innovations in fields like artificial intelligence, biotechnology, and renewable energy transforming industries and societies."
+        ],
+        "artificial intelligence": [
+            "Artificial intelligence (AI) refers to machines or systems that can simulate human intelligence, such as learning, reasoning, and problem-solving.",
+            "AI is used in various fields, including healthcare (e.g., medical diagnostics), transportation (e.g., self-driving cars), and entertainment (e.g., recommendation systems)."
+        ],
+        "machine learning": [
+            "Machine learning is a subset of AI that focuses on building systems that can learn from data and improve over time without explicit programming.",
+            "Popular applications of machine learning include facial recognition, language translation, and recommendation engines used by companies like Netflix and Amazon."
+        ],
+        "internet of things (IoT)": [
+            "The Internet of Things (IoT) refers to the network of physical objects, devices, and sensors that are connected to the internet, allowing them to collect and exchange data.",
+            "IoT applications include smart homes, where devices like thermostats, lights, and refrigerators are interconnected and can be controlled remotely."
+        ],
+        "blockchain": [
+            "Blockchain is a decentralized, distributed ledger technology that records transactions in a secure and transparent manner.",
+            "It underpins cryptocurrencies like Bitcoin, but its potential applications also extend to fields like supply chain management, healthcare, and finance."
+        ],
+        "cloud computing": [
+            "Cloud computing allows for the storage and access of data and applications over the internet, rather than on local servers or personal devices.",
+            "Major cloud service providers include Amazon Web Services (AWS), Microsoft Azure, and Google Cloud, offering services like storage, computing power, and machine learning tools."
+        ],
+        "5g technology": [
+            "5G is the fifth generation of wireless communication technology, offering faster speeds, lower latency, and more reliable connections compared to previous generations.",
+            "5G is expected to revolutionize industries like autonomous vehicles, augmented reality, and smart cities."
+        ],
+        "quantum computing": [
+            "Quantum computing uses the principles of quantum mechanics to perform calculations at speeds far beyond the capabilities of classical computers.",
+            "Quantum computers have the potential to revolutionize fields like cryptography, drug discovery, and artificial intelligence."
+        ],
+        "virtual reality (VR)": [
+            "Virtual reality is a computer-generated environment that simulates a user’s physical presence in a virtual world, typically experienced through VR headsets.",
+            "VR is used in entertainment, training simulations, education, and even therapy, offering immersive experiences."
+        ],
+        "augmented reality (AR)": [
+            "Augmented reality overlays digital content onto the real world, enhancing the user's perception of their surroundings through devices like smartphones or AR glasses.",
+            "AR is used in fields like gaming (e.g., Pokémon Go), retail (e.g., virtual try-on apps), and healthcare (e.g., surgery assistance)."
+        ],
+        "robotics": [
+            "Robotics is the field of engineering focused on designing and building robots, which can be used for tasks ranging from manufacturing to surgery.",
+            "Robots are increasingly autonomous, with advancements in AI allowing them to perform complex tasks like autonomous driving and warehouse automation."
+        ],
+        "cybersecurity": [
+            "Cybersecurity is the practice of protecting systems, networks, and data from digital attacks, theft, or damage.",
+            "As more personal and business activities move online, cybersecurity is essential for preventing cyberattacks, data breaches, and identity theft."
+        ],
+        "renewable energy technology": [
+            "Renewable energy technologies harness natural resources like sunlight, wind, and water to generate electricity, providing an alternative to fossil fuels.",
+            "Solar panels, wind turbines, and hydropower are key technologies in the transition toward sustainable and clean energy sources."
+        ],
+        "biotechnology": [
+            "Biotechnology involves using living organisms or their components to develop products and processes that benefit society.",
+            "Applications of biotechnology include medical treatments (e.g., gene therapy), agriculture (e.g., genetically modified crops), and environmental protection (e.g., waste cleanup)."
+        ],
+        "nanotechnology": [
+            "Nanotechnology refers to the manipulation of matter on an atomic or molecular scale, typically in the range of 1 to 100 nanometers.",
+            "Nanotechnology has applications in fields such as medicine (e.g., drug delivery systems), electronics (e.g., faster and smaller devices), and energy storage (e.g., more efficient batteries)."
+        ],
+        "3d printing": [
+            "3D printing, or additive manufacturing, creates three-dimensional objects by layering materials like plastic, metal, or even food.",
+            "3D printing has transformed industries such as manufacturing, healthcare (e.g., prosthetics), and aerospace (e.g., parts for airplanes)."
+        ],
+        "automation": [
+            "Automation involves using machines, software, or other technology to perform tasks that were once done by humans.",
+            "Automation is prevalent in industries like manufacturing, logistics, and customer service, improving efficiency and reducing costs."
+        ],
+        "digital currency": [
+            "Digital currencies, like Bitcoin and Ethereum, are decentralized currencies that exist entirely in digital form and use blockchain technology to secure transactions.",
+            "They provide an alternative to traditional currencies and have sparked the rise of cryptocurrencies and decentralized finance (DeFi)."
+        ],
+        "self-driving cars": [
+            "Self-driving cars, also known as autonomous vehicles, use a combination of sensors, cameras, and AI to navigate and operate without human intervention.",
+            "They have the potential to revolutionize transportation, reducing traffic accidents, improving traffic flow, and increasing accessibility for people with disabilities."
+        ],
+        "smart cities": [
+            "Smart cities use technology to improve the quality of life for their residents through the integration of digital solutions like sensors, IoT devices, and data analytics.",
+            "Examples include traffic management systems, smart energy grids, and waste management solutions designed to optimize urban living."
+        ],
+        "smartphones": [
+            "Smartphones are handheld devices that combine communication (e.g., phone calls, texting), computing (e.g., apps, browsing), and multimedia (e.g., cameras, videos).",
+            "The evolution of smartphones has reshaped how people interact with the world, providing access to nearly every service, from shopping and banking to education and entertainment."
+        ],
+        "wearable technology": [
+            "Wearable technology includes devices that can be worn on the body and often track health metrics like heart rate, steps, and sleep patterns.",
+            "Popular examples of wearable tech include smartwatches (e.g., Apple Watch), fitness trackers (e.g., Fitbit), and health-monitoring devices (e.g., glucose sensors)."
+        ],
+        "internet": [
+            "The internet is a global network of interconnected computers that allows for the sharing of information and communication across the world.",
+            "It has revolutionized how we access knowledge, communicate, work, shop, and entertain ourselves, and is fundamental to modern technology and innovation."
+        ],
+        "software development": [
+            "Software development is the process of creating, testing, and maintaining software applications that perform specific tasks or functions.",
+            "It involves various programming languages, frameworks, and methodologies to build solutions for different industries, from entertainment to healthcare and finance."
+        ],
+        "data science": [
+            "Data science involves analyzing large datasets to extract meaningful insights that can drive decision-making.",
+            "It combines statistics, machine learning, and data visualization techniques to make sense of complex data and inform business strategies."
+        ]
+
+
+        };
+    
+        
+        function checkSimpleResponse(input) {
+            const lowerInput = input.toLowerCase();
+            for (let key in simpleResponses) {
+                if (lowerInput.includes(key)) {
+                    return getRandomResponse(simpleResponses[key]); // Return random response
+                }
+            }
+            return null; // No match found
+        }
+
+        
+        function getRandomResponse(responses) {
+            const randomIndex = Math.floor(Math.random() * responses.length);
+            return responses[randomIndex];
+        }
+
+        
+        function extractMathOperation(input) {
+            input = input.replace(/[^0-9+\-*/().\s]/g, ''); // Remove unwanted characters
+            return input;
+        }
+
+        
+        function calculateMathOperation(input) {
+            try {
+                const result = eval(input); // Evaluate the expression
+                return result;
+            } catch (e) {
+                return "Invalid math expression!";
+            }
+        }
+
+        
+        function sendMessage() {
+            const userInput = document.getElementById("userInput").value;
+            if (userInput) {
+                const conversation = document.getElementById("conversation");
+                conversation.innerHTML += `<div class="message user">You: ${userInput}</div>`;
+
+                // Check if the input is a simple word response (like "hello", "help", etc.)
+                const simpleResponse = checkSimpleResponse(userInput);
+
+                if (simpleResponse) {
+                    conversation.innerHTML += `<div class="message bot">Bot: ${simpleResponse}</div>`;
+                } else {
+                    // Clean the input to ensure it's safe for evaluation
+                    const sanitizedInput = extractMathOperation(userInput);
+
+                    if (sanitizedInput) {
+                        // Calculate the result of the math operation
+                        const result = calculateMathOperation(sanitizedInput);
+                        conversation.innerHTML += `<div class="message bot">Bot: The result is: ${result}</div>`;
+                    } else {
+                        // Default response if input is not a recognized phrase or math expression
+                        conversation.innerHTML += `<div class="message bot">Bot: I didn't understand that. Please ask a simple question like "hello" or a math question like "1 + 2 * 3".</div>`;
+                    }
+                }
+
+                document.getElementById("userInput").value = ''; // Clear input field
+                conversation.scrollTop = conversation.scrollHeight; // Scroll to bottom
+            }
+        }
+    </script>
+</body>
+</html>

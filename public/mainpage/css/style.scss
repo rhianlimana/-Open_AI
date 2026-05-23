@@ -1,0 +1,121 @@
+$white: #ffffff;
+$black: #000000;
+$primary1: #3a3f58;
+$primary2: #e45441;
+$bgColor: #041b2d;
+
+@mixin main-font {
+  font-family: "Poppins", sans-serif;
+}
+
+@mixin secondary-font {
+  font-family: "Octin Sports", sans-serif;
+}
+
+@mixin hero_btn($bg, $color, $padY, $padX, $radius) {
+  display: inline-block;
+  padding: $padY $padX;
+  background-color: $bg;
+  color: $color;
+  border-radius: $radius;
+  border: 1px solid $bg;
+  transition: all 0.2s;
+
+  &:hover {
+    background-color: transparent;
+    color: $bg;
+  }
+}
+
+@import url("../fonts/octin_sports_rg.ttf");
+
+body {
+  @include main-font;
+  color: $black;
+  background-color: $white;
+  overflow-x: hidden;
+}
+
+.layout_padding { padding: 90px 0; }
+.layout_padding2 { padding: 45px 0; }
+.layout_padding-top { padding-top: 90px; }
+.layout_padding-bottom { padding-bottom: 90px; }
+
+.heading_container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  @include secondary-font;
+
+  h2 {
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  &.heading_center {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+h1, h2 { @include secondary-font; }
+
+/* Header */
+.header_section {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 9;
+  
+  &.innerpage_header {
+    position: relative;
+    background: $primary1;
+    padding: 10px 0;
+  }
+}
+
+/* Custom Navigation */
+.custom_menu-btn {
+  position: fixed;
+  right: 15px;
+  top: 15px;
+  width: 50px;
+  height: 50px;
+
+  &.menu_btn-style::before {
+    width: 100vh;
+    height: 100vh;
+    background-color: $primary1;
+    transform: scale(5);
+    border-radius: 0;
+  }
+}
+
+.custom_menu-btn button {
+  width: 50px;
+  height: 50px;
+  border-radius: 100%;
+  background-color: transparent;
+  z-index: 999;
+}
+
+.custom_menu-btn button span {
+  display: block;
+  width: 30px;
+  height: 3px;
+  background-color: $black;
+  margin: 2.5px 0;
+  transition: all 0.3s;
+  border-radius: 15px;
+}
+
+/* Slider Section */
+.slider_section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  padding: 115px 0 75px 0;
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera and Prediction</title>
+    <link rel="stylesheet" href="CamAI.css">
+</head>
+<body>
+    <nav class="navbar">
+        <ul class="nav-list">
+            <!-- Link to Home (Node.js Server) -->
+            <li><a href="http://localhost:4000/" class="nav-link">Home</a></li>
+            <!-- Link to Chat Bot 1 (Node.js Server) -->
+            <li><a href="http://localhost:4000/bot1.html" class="nav-link">Chat Bot</a></li>
+            <!-- Link to Camera Bot (Flask Server) -->
+            <li><a href="http://localhost:4000/bot2.html" class="nav-link">Camera Bot</a></li>
+            <!-- Link to Chat Bot 2 (Node.js Server) -->
+            <li><a href="http://localhost:4000/bot3.html" class="nav-link">Chat Bot 2</a></li>
+            <!-- Link to Logout (Node.js Server) -->
+            <li><a href="http://localhost:4000/login.html" class="nav-link">Log-out</a></li>
+        </ul>
+        <div class="logo"></div>
+    </nav>
+
+    <div class="nothin">
+        <h1>Camera and Roboflow Prediction</h1>
+        <div class="camerafeed">
+            <img id="cameraFeed" src="" alt="Camera Feed" />
+        </div>
+        <input type="file" id="fileInput" style="display:none;" accept="image/*">
+
+        <div id="chatbox">Output will appear here...</div>
+        <div>
+            <button id="addBtn">ADD</button>
+            <button id="openCamBtn">OPEN CAM</button>
+            <button id="yesBtn" disabled>YES</button>
+            <button id="noBtn" disabled>NO</button>
+        </div>
+    </div>
+
+    <script>
+        const chatbox = document.getElementById('chatbox');
+        const addBtn = document.getElementById('addBtn');
+        const openCamBtn = document.getElementById('openCamBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const cameraFeed = document.getElementById('cameraFeed');
+        const fileInput = document.getElementById('fileInput');
+
+        function appendToChatbox(message) {
+            const p = document.createElement('p');
+            p.textContent = message;
+            chatbox.appendChild(p);
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+
+        addBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', () => {
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            appendToChatbox("Uploading photo...");
+            const formData = new FormData();
+            formData.append("file", file);
+
+            fetch('/upload_photo', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                appendToChatbox(data.message);
+                if (data.predictions) {
+                    data.predictions.forEach(pred => {
+                        appendToChatbox(`Class: ${pred.class}, Confidence: ${pred.confidence}`);
+                    });
+                }
+
+                if (data.total !== undefined) {
+                    appendToChatbox(`Total: ${data.total} Pesos`);
+                }
+            })
+            .catch(error => appendToChatbox(`Error: ${error}`));
+        });
+
+        openCamBtn.addEventListener('click', () => {
+            appendToChatbox("Opening camera...");
+            openCamBtn.disabled = true;
+            yesBtn.disabled = false;
+            noBtn.disabled = false;
+
+            fetch('/open_cam')
+                .then(response => response.json())
+                .then(data => {
+                    appendToChatbox(data.message);
+                    if (data.message.includes("Camera is open")) {
+                        startCameraFeed();
+                    }
+                })
+                .catch(error => appendToChatbox(`Error: ${error}`));
+        });
+
+        yesBtn.addEventListener('click', () => {
+            appendToChatbox("Capturing photo...");
+            fetch('/take_photo')
+                .then(response => response.json())
+                .then(data => {
+                    appendToChatbox(data.message);
+                    if (data.predictions) {
+                        data.predictions.forEach(pred => {
+                            appendToChatbox(`Class: ${pred.class}, Confidence: ${pred.confidence}`);
+                        });
+                    }
+
+                    if (data.total !== undefined) {
+                        appendToChatbox(`Total: ${data.total} Pesos`);
+                    }
+                })
+                .catch(error => appendToChatbox(`Error: ${error}`));
+        });
+
+        noBtn.addEventListener('click', () => {
+            appendToChatbox("Stopping camera...");
+            fetch('/stop_cam')
+                .then(response => response.json())
+                .then(data => appendToChatbox(data.message))
+                .catch(error => appendToChatbox(`Error: ${error}`));
+
+            openCamBtn.disabled = false;
+            yesBtn.disabled = true;
+            noBtn.disabled = true;
+        });
+
+        function startCameraFeed() {
+            setInterval(() => {
+                fetch('/camera_feed')
+                    .then(response => {
+                        if (!response.ok) throw new Error("Camera feed not available.");
+                        return response.blob();
+                    })
+                    .then(imageBlob => {
+                        const imageObjectURL = URL.createObjectURL(imageBlob);
+                        cameraFeed.src = imageObjectURL;
+                    })
+                    .catch(error => appendToChatbox(`Error fetching camera feed: ${error}`));
+            }, 500); // Adjust the interval as needed
+        }
+    </script>
+</body>
+</html>
